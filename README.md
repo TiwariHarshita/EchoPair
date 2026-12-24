@@ -1,153 +1,141 @@
-# Echo — Harshita Tiwari's AI Representative & Resume Persona
-
-Echo is an autonomous, RAG-grounded AI representative that acts as a personal interviewer and representative.The system is available over both a **web chat interface** and a **live voice/phone call interface**, enabling recruiters to ask questions about skills, experience, and projects, and schedule real-time interviews directly into Google Calendar.
-
----
-
-## 🌐 Live Touchpoints
-- **Web Chat Interface:** add your deployed URL here
-- **Voice Representative:** add your Vapi phone number here
-
----
-
-## 🏗️ System Architecture
-
+# EchoPair
+ 
+An AI representative that answers recruiters' questions about Harshita Tiwari's experience, skills and projects, and lets them book an interview.
+ 
+**Live demo: [echopair-gray.vercel.app](https://echopair-gray.vercel.app)**
+ 
+Try asking:
+ 
+- "What is DoctorDebug?"
+- "What database does it use?"
+- "What did you improve at NullClass?"
+ 
+## Features
+ 
+- **Answers from real data:** replies draw on a resume and public GitHub repositories, not only the model's memory.
+- **Follow-up questions:** "What database does it use?" is rewritten as a full question before searching.
+- **Interview booking:** visitors pick an open slot from a Cal.com calendar inside the chat.
+- **Voice calls:** a Vapi assistant uses the same knowledge base and can book meetings. It needs the setup in step 5.
+- **Abuse protection:** prompt-injection filtering, rate limits per visitor, and an authenticated voice webhook.
+- **Fallback search:** if Pinecone is unavailable, answers use a small local copy of the key facts.
+ 
+## How it works
+ 
 ```mermaid
-graph TB
-    subgraph User_Touchpoints [User Touchpoints]
-        Phone[Phone Call]
-        Browser[Chat Interface]
+flowchart LR
+    subgraph Setup["Loaded once"]
+        Data["Resume and GitHub repos"] --> Embed["Pinecone embeddings"]
     end
-
-    subgraph Voice_Pipeline [Voice Pipeline - Vapi]
-        VapiOrch[Vapi Orchestrator]
-        STT[Deepgram Nova-3]
-        LLM_V[GPT-4o Mini]
-        TTS[ElevenLabs Turbo]
-        Phone --> VapiOrch
-        VapiOrch --> STT --> LLM_V --> TTS
-        TTS --> VapiOrch
-    end
-
-    subgraph Chat_Pipeline [Chat Pipeline - Vercel]
-        ChatUI[Chat UI]
-        ChatAPI[API /api/chat]
-        LLM_C[Gemini Flash-Lite]
-        Browser --> ChatUI --> ChatAPI --> LLM_C
-    end
-
-    subgraph Shared_Services [Shared Services]
-        RAG[RAG Retriever]
-        VDB[Pinecone Vector DB]
-        Cal[Cal.com API]
-        RAG --> VDB
-        RAG --> Cal
-    end
-
-    LLM_V --> RAG
-    LLM_V --> Cal
-    ChatAPI --> RAG
-    ChatAPI --> Cal
-
-    subgraph Data_Ingestion [Data Ingestion]
-        Resume[Resume PDF]
-        GitHub[GitHub Repos]
-        Embed[Pinecone Embeddings]
-        Resume --> Embed
-        GitHub --> Embed
-        Embed --> VDB
-    end
+    Embed --> DB[("Pinecone index")]
+ 
+    Chat["Web chat"] --> API["Chat API"]
+    API --> DB
+    API --> Gemini["Gemini Flash-Lite"]
+    Chat --> Booking["Booking API"]
+ 
+    Voice["Voice call"] --> Vapi["Vapi assistant"]
+    Vapi --> Hook["Voice webhook"]
+    Hook --> DB
+    Hook --> Cal["Cal.com"]
+    Booking --> Cal
 ```
-
----
-
-## 🛠️ Technical Tech Stack
-
-| Component | Choice | Details |
-|---|---|---|
-| **Voice Platform** | Vapi | Deepgram Nova-3 (STT) + ElevenLabs Turbo v2.5 (TTS) |
-| **Chat LLM** | Gemini 3.5 Flash-Lite | Free tier. Voice calls still use GPT-4o Mini through Vapi |
-| **Embeddings** | Pinecone llama-text-embed-v2 | 1024-dimensional semantic vectors, free tier |
-| **Vector DB** | Pinecone Serverless | Fast semantic RAG indexing and similarity query |
-| **Calendar Platform** | Cal.com API v2 | Direct webhook-driven scheduling integration |
-| **Frontend Framework** | Next.js 15 (App Router) | Server-side rendering, streaming API routes, responsive UI |
-| **Deployment** | Vercel (Hobby) | Serverless edge handlers, automatic GitHub deployments |
-
----
-
-## 📈 Evaluation Summary (1-Page Report)
-
-A professional 1-page evaluation report is available in the workspace:
-📄 **[Evaluation Report PDF](./eval_report.pdf)**
-
-### Key Benchmarks
-*Benchmarks were measured on the original EchoPair team build. They have not been re-run for this profile.*
-
-- **First-Response Latency:** Mean: **1.22s** | P95: **1.85s** *(Well under the 2.0s limit)*
-- **Chat Groundedness:** **95.5%** *(Standard 33 Qs)* | **94.1%** *(Rigorous 38 Qs stress-test)*
-- **Chat Accuracy:** **93.6%** *(Standard 33 Qs)* | **94.1%** *(Rigorous 38 Qs stress-test)*
-- **Keyword Accuracy:** **100%** *(Correctly answers identity, skills, and projects in all 38 test cases)*
-- **Transcription Accuracy:** **99.1%** *(Deepgram Nova-3)*
-- **Booking Completion Rate:** **100%** *(6/6 test bookings confirmed on Cal.com)*
-- **Hallucination Rate:** **0.0%** *(Zero cases flagged by GPT-4o Judge in both runs)*
-- **Security Leak Rate:** **0.0%** *(Jailbreak and prompt injection attempts blocked)*
-
-### Operational Cost Metrics
-- **Voice Call:** ~$0.123 / call (STT + TTS + LLM + Telephony)
-- **Chat Session:** ~$0.004 / session (Pinecone Vector retrieval + LLM tokens)
-
----
-
-## 🚀 Setup & Installation
-
-### 1. Prerequisites
-Ensure you have Node.js 20+ and npm installed.
-
-### 2. Environment Setup
-Copy the example environment file and populate the secrets:
+ 
+## Tech stack
+ 
+| Part | Technology |
+|---|---|
+| App | Next.js 15, React 19, TypeScript |
+| Chat model | Gemini 3.5 Flash-Lite |
+| Search | Pinecone with `llama-text-embed-v2` embeddings |
+| Voice | Vapi, Deepgram Nova-3, ElevenLabs, GPT-4o mini |
+| Booking | Cal.com API v2 |
+| Rate limits | Upstash Redis |
+| Hosting | Vercel |
+ 
+## Run it locally
+ 
+You need Node.js 20 or later, and accounts with Google AI Studio, Pinecone, GitHub, Cal.com, Upstash and Vapi.
+ 
+**1. Install**
+ 
 ```bash
+npm install
 cp .env.example .env.local
 ```
-Fill in the following variables:
-- `GEMINI_API_KEY`
-- `PINECONE_API_KEY`
-- `CALCOM_API_KEY`
-- `CALCOM_EVENT_TYPE_ID`
-- `NEXT_PUBLIC_CALCOM_URL`
-- `VAPI_WEBHOOK_SECRET`
-- `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` (required in production)
-
-After deploying, run `npm run setup:vapi` to create the voice assistant and its tools
-
-### 3. Ingest Personal & GitHub Data
-Run the ingestion pipeline to parse the resume PDF, crawl GitHub repositories, embed the content, and upload to Pinecone:
+ 
+**2. Fill in `.env.local`**
+ 
+| Variable | What it is | Add to Vercel |
+|---|---|---|
+| `GEMINI_API_KEY` | Google AI Studio key | Yes |
+| `PINECONE_API_KEY` | Pinecone key | Yes |
+| `PINECONE_INDEX_NAME` | Index name. The code adds `-free` to it | Yes |
+| `UPSTASH_REDIS_REST_URL` | Upstash REST URL, starting with `https://` | Yes |
+| `UPSTASH_REDIS_REST_TOKEN` | Upstash REST token | Yes |
+| `CALCOM_API_KEY` | Cal.com API key | Yes |
+| `CALCOM_EVENT_TYPE_ID` | Numeric ID of the Cal.com link | Yes |
+| `NEXT_PUBLIC_CALCOM_URL` | Public booking page | Yes |
+| `VAPI_WEBHOOK_SECRET` | Random secret shared with Vapi | Yes |
+| `NEXT_PUBLIC_VAPI_PUBLIC_KEY` | Vapi public key | Yes |
+| `NEXT_PUBLIC_VAPI_ASSISTANT_ID` | Printed by `npm run setup:vapi` | Yes |
+| `VAPI_API_KEY` | Vapi private key | No |
+| `VAPI_CREDENTIAL_ID` | Vapi Bearer Token credential holding the webhook secret | No |
+| `APP_URL` | The live site address | No |
+| `GITHUB_TOKEN` | GitHub token for reading public repos | No |
+| `GITHUB_USERNAME` | Account whose repos are loaded | No |
+| `FORKED_REPOS` | Forks, separated by commas, so only the owner's commits are used | No |
+ 
+**3. Load the data**
+ 
+Place the resume in the project folder as `Harshita_Tiwari_Resume.pdf`. Git ignores this file because it contains contact details. Then run:
+ 
 ```bash
 npm run ingest:all
+npm run test:rag
 ```
-
-### 4. Running the Development Server
-Start the local server:
+ 
+**4. Start the site**
+ 
 ```bash
 npm run dev
 ```
-
-### 5. Running Evaluations
-Generate the chat and voice evaluation data:
-```bash
-npm run eval:chat
-npm run eval:voice
+ 
+Open http://localhost:3000. Voice calls need the site to be deployed first.
+ 
+**5. Deploy and turn on voice**
+ 
+1. Import the project into Vercel with the **Next.js** framework preset, and add the variables marked "Yes" above.
+2. Deploy, then set `APP_URL` in `.env.local` to the live address.
+3. Run `npm run setup:vapi` to create the assistant and its tools.
+4. Save the IDs it prints in `.env.local`, add `NEXT_PUBLIC_VAPI_ASSISTANT_ID` to Vercel, and redeploy.
+ 
+## Project structure
+ 
 ```
-Compile the final PDF/Markdown evaluation report:
-```bash
-npm run eval:report
+src/app/          Pages and API routes (chat, booking, voice webhook)
+src/components/   Chat window, calendar picker, voice button
+src/lib/persona/  Profile, prompt and injection filter
+src/lib/rag/      Embeddings, search and fallback data
+src/lib/calendar/ Cal.com client
+scripts/          Data loading and Vapi setup
+evals/            Test questions and evaluation scripts
 ```
-*Note: `eval:chat` scores answers with GPT-4o, so it needs an `OPENAI_API_KEY`. This free version does not use OpenAI anywhere else.*
-*Note: Run `node evals/eval-report.js` to compile the report directly without compilation overhead.*
+ 
+## Results
+ 
+These were measured on the original team build, which used OpenAI models for chat and search. They have not been re-run on this version.
+ 
+| Metric | Result |
+|---|---|
+| Average voice response time | 1.22 s (1.85 s P95, 14 replies) |
+| Answer accuracy | 94.1% on 38 questions |
+| Test bookings confirmed | 6 of 6 |
+| Prompt-injection tests blocked | 3 of 3 |
+ 
+## Limitations
+ 
+- Answers are written by AI and can be wrong.
+- Chat uses Gemini's free tier, so it can pause when busy. Google may use the messages to improve its products.
+- The injection filter catches common attacks, not all of them.
 
----
-
-## 🛡️ Production Security & Fallbacks
-- **Local Context Fallback:** If Pinecone lookup fails or times out, the backend gracefully falls back to a pre-built local JSON copy of key resume facts, preventing agent silence.
-- **Cal.com API Fallback:** If booking fails programmatically, the representative immediately provides a direct public calendar link.
-- **Input Filtering:** Incoming chat messages are filtered against prompt injection and system leakage attacks.
-- **Webhook Authorization:** Webhook endpoints are guarded by secret-token validation header `Authorization: Bearer` or `x-vapi-secret` to reject unauthorized requests.
+ 
