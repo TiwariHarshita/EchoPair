@@ -1,0 +1,51 @@
+{
+  "name": "echo",
+  "version": "1.0.0",
+  "description": "AI Persona — Harshita Tiwari | Voice + Chat Agent with RAG",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "ingest:profile": "npx tsx --tsconfig tsconfig.json scripts/ingest-profile.ts",
+    "ingest:resume": "npx tsx --tsconfig tsconfig.json scripts/ingest-resume.ts",
+    "ingest:github": "npx tsx --tsconfig tsconfig.json scripts/ingest-github.ts",
+    "ingest:all": "npx tsx --tsconfig tsconfig.json scripts/ingest-all.ts",
+    "ingest:update": "npx tsx --tsconfig tsconfig.json scripts/ingest-github.ts --update-only",
+    "test:rag": "npx tsx --tsconfig tsconfig.json scripts/test-rag.ts",
+    "eval:chat": "npx tsx --tsconfig tsconfig.json evals/eval-chat.ts",
+    "eval:voice": "npx tsx --tsconfig tsconfig.json evals/eval-voice.ts",
+    "eval:report": "npx tsx --tsconfig tsconfig.json evals/eval-report.ts",
+    "setup:vapi": "npx tsx --tsconfig tsconfig.json scripts/setup-vapi.ts",
+    "fetch:vapi-logs": "npx tsx --tsconfig tsconfig.json scripts/fetch-vapi-logs.ts"
+  },
+  "dependencies": {
+    "@ai-sdk/google": "^3.0.156",
+    "@ai-sdk/react": "^3.0.199",
+    "@octokit/rest": "^21.1.1",
+    "@pinecone-database/pinecone": "^3.0.3",
+    "@upstash/ratelimit": "^2.2.4",
+    "@upstash/redis": "^1.41.1",
+    "@vapi-ai/web": "^2.5.2",
+    "ai": "^6.0.197",
+    "next": "^15.0.0",
+    "openai": "^4.104.0",
+    "pdf-parse": "^1.1.4",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/pdf-parse": "^1.1.4",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "dotenv": "^17.4.2",
+    "eslint": "^9.0.0",
+    "eslint-config-next": "^15.0.0",
+    "ts-node": "^10.9.2",
+    "tsx": "^4.22.4",
+    "typescript": "^5.0.0"
+  }
+}
