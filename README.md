@@ -123,7 +123,7 @@ evals/            Test questions and evaluation scripts
  
 ## Results
  
-These were measured on the original team build, which used OpenAI models for chat and search. They have not been re-run on this version.
+These were measured on the original build, which used OpenAI models for chat and search. They have not been re-run on this version.
  
 | Metric | Result |
 |---|---|

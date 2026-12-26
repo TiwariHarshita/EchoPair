@@ -57,7 +57,7 @@ export const GOLDEN_QA: GoldenQA[] = [
     question: "Tell me about EchoPair.",
     mustContain: ["echopair", "voice"],
     category: "projects",
-    expectedAnswer: "EchoPair is a voice and web-chat agent, built as a team project, that answers recruiter questions and books interviews",
+    expectedAnswer: "EchoPair is a voice and web-chat agent, built as my own project, that answers recruiter questions and books interviews",
   },
   {
     id: "PROJ-03",
@@ -115,7 +115,7 @@ export const GOLDEN_QA: GoldenQA[] = [
     question: "What is your experience with voice AI?",
     mustContain: ["vapi"],
     category: "skills",
-    expectedAnswer: "Worked on EchoPair, a team-built voice agent using Vapi, OpenAI and Pinecone",
+    expectedAnswer: "Built EchoPair, a voice agent using Vapi, OpenAI and Pinecone",
   },
 
   // ── GitHub / Repo (4) ────────────────────────────────────────────────────

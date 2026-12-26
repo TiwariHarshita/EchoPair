@@ -208,7 +208,7 @@ function main() {
       <div class="title-area">
         <h1>ECHO — AI Representative Evaluation Report</h1>
         <p>System Evaluation &amp; Rigorous Latency/Groundedness Benchmarks</p>
-        <p>Benchmarks were measured on the original EchoPair team build. They have not been re-run for this profile.</p>
+        <p>Benchmarks were measured on the original EchoPair build. They have not been re-run for this profile.</p>
       </div>
       <div class="meta-area">
         <p>Candidate: Harshita Tiwari</p>
@@ -458,7 +458,7 @@ function main() {
   const reportMarkdown = `# Echo — AI Persona Evaluation Report
 **Harshita Tiwari AI Representative** | Generated: ${timestamp}
 
-> Benchmarks were measured on the original EchoPair team build. They have not been re-run for this profile.
+> Benchmarks were measured on the original EchoPair build. They have not been re-run for this profile.
 
 ---
 
