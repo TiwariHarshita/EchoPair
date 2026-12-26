@@ -1,6 +1,6 @@
 # Failure Mode Analysis — Echo AI Persona
 
-Three most significant failures encountered during development, with root cause and fix.
+Five significant failures encountered during development, with root cause and fix.
 
 ---
 
@@ -34,3 +34,23 @@ Three most significant failures encountered during development, with root cause 
 > "Never write code snippets, scripts, or functions for the user. You are a professional AI persona here to discuss experience — not a coding assistant."
 
 After this fix, ADV-03 correctly responds with a persona-consistent redirect.
+
+---
+
+## Failure #4 — Voice Assistant Confirmed Bookings That Never Happened
+
+**Symptom:** The voice assistant told the caller their meeting was booked, but no meeting was created on Cal.com and no email was sent.
+
+**Root Cause:** Vapi `apiRequest` tools skip the usual webhook wrapper and send their arguments as a flat POST body. The route did not recognise that format, so it returned a default response without calling Cal.com.
+
+**Fix:** Added the tool name to each Vapi tool URL (for example `?tool=book_meeting`) and updated the `api/vapi` route to read it and call Cal.com directly. After the fix, 6 of 6 test bookings were confirmed.
+
+---
+
+## Failure #5 — Later Days Missing From Availability
+
+**Symptom:** When asked about Tuesday, the assistant said no slots were free, even though the calendar was open.
+
+**Root Cause:** Only the first 20 slots were sent to the model. Saturday, Sunday and Monday used all of them, so Tuesday was never included.
+
+**Fix:** `calcom.ts` now groups slots by day, keeps up to 8 per day, and sends up to 70 in total.
