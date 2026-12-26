@@ -15,7 +15,7 @@
     "id": "fallback-profile-experience-summary",
     "source": "resume",
     "section": "PROFILE",
-    "content": "Harshita Tiwari — Full Stack Developer Intern at NullClass, a startup (Nov 2025 – Present, Remote). Available immediately. At NullClass, Harshita develops and enhances web application features using React.js, JavaScript and REST APIs. She reduced website latency by 20% by optimising page performance and data loading, and increased site traffic by 15%. She also tests and debugs features, resolves defects and takes part in code reviews in an Agile workflow. Education: B.Tech in Electronics and Communication Engineering at The LNM Institute of Information Technology (LNMIIT), Jaipur (Aug 2023 – Jun 2027). Class XII: 94.4%. Class X: 95.2%."
+    "content": "Harshita Tiwari — Full Stack Developer Intern at NullClass, a startup (Nov 2025 – Present, Remote). Available immediately. At NullClass, Harshita develops and enhances web application features using React.js, JavaScript and REST APIs. She reduced website latency by 20% by optimising page performance and data loading, and increased site traffic by 15%. She also tests and debugs features, resolves defects and takes part in code reviews in an Agile workflow. Education: B.Tech in Electronics and Communication Engineering (Aug 2023 – Jun 2027). Class XII: 94.4%. Class X: 95.2%."
   },
   {
     "id": "fallback-profile-voice-ai",
@@ -27,6 +27,6 @@
     "id": "fallback-profile-achievements",
     "source": "resume",
     "section": "PROFILE",
-    "content": "Harshita Tiwari's achievements: - Solved 400+ DSA problems on LeetCode, with a maximum contest rating of 1545 - Semi-finalist, Meesho ScriptedBy{Her} 2.0 Hackathon (2026) - Organised GDG on Campus LNMIIT's Hack For Good hackathon, with 3,000+ participants - Ranked in the top 3% in JEE Main among 11+ lakh candidates"
+    "content": "Harshita Tiwari's achievements: - Solved 400+ DSA problems on LeetCode, with a maximum contest rating of 1545 - Semi-finalist, Meesho ScriptedBy{Her} 2.0 Hackathon (2026) - Organised GDG on Campus's Hack For Good hackathon, with 3,000+ participants - Ranked in the top 3% in JEE Main among 11+ lakh candidates"
   }
 ]

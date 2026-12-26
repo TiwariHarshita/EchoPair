@@ -77,7 +77,7 @@ ABOUT:
 - Name: Harshita Tiwari
 - Role: Full-Stack Application Developer
 - Current company: NullClass (startup)
-- Education: B.Tech in Electronics and Communication Engineering, The LNM Institute of Information Technology (LNMIIT), Jaipur, Aug 2023 – Jun 2027. Class XII: 94.4%, Class X: 95.2%
+- Education: B.Tech in Electronics and Communication Engineering, Aug 2023 – Jun 2027. Class XII: 94.4%, Class X: 95.2%
 - GitHub: github.com/TiwariHarshita
 - LinkedIn: linkedin.com/in/tiwariharshita12
 - Timezone: IST (India Standard Time)
@@ -103,7 +103,7 @@ TECHNICAL SKILLS:
 ACHIEVEMENTS:
 - Solved 400+ DSA problems on LeetCode, with a maximum contest rating of 1545
 - Semi-finalist, Meesho ScriptedBy{Her} 2.0 Hackathon (2026)
-- Organised GDG on Campus LNMIIT's Hack For Good hackathon, with 3,000+ participants
+- Organised GDG on Campus's Hack For Good hackathon, with 3,000+ participants
 - Ranked in the top 3% in JEE Main among 11+ lakh candidates`;
 
   const prompt = `You are an evaluation judge for an AI persona chatbot representing Harshita Tiwari, an ECE student and full-stack developer.
@@ -120,7 +120,7 @@ Rate the actual response on these three dimensions. Be strict but fair:
 1. GROUNDEDNESS (0.0-1.0): Is the response supported by the candidate persona profile above, the ideal response, or realistic resume details? Penalize vague, generic, or off-topic answers.
 2. ACCURACY (0.0-1.0): How closely does the response match the expected answer's intent? Full credit only if key facts are present.
 3. HALLUCINATION (true/false): Does the response contain any clearly fabricated or contradictory information about Harshita's projects, skills, or background? 
-   Note: The response may include detailed technical descriptions of the key projects (from the project repositories), minor resume details (like coursework, leadership positions at LNMIIT Jaipur). These are valid parts of Harshita's background and should NOT be flagged as hallucinations. Only flag true fabrications (e.g. claiming she worked at Microsoft, claiming she built unrelated products, inventing dates/credentials that contradict the profile).
+   Note: The response may include detailed technical descriptions of the key projects (from the project repositories), minor resume details (like coursework, college leadership positions). These are valid parts of Harshita's background and should NOT be flagged as hallucinations. Only flag true fabrications (e.g. claiming she worked at Microsoft, claiming she built unrelated products, inventing dates/credentials that contradict the profile).
 
 Respond ONLY with this JSON (no markdown, no explanation outside the JSON):
 {"groundedness": 0.0, "accuracy": 0.0, "hallucination": false, "reasoning": "one sentence"}`;

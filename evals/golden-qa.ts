@@ -17,10 +17,10 @@ export const GOLDEN_QA: GoldenQA[] = [
   {
     id: "ID-01",
     question: "Who are you?",
-    mustContain: ["harshita", "developer", "lnmiit"],
+    mustContain: ["harshita", "developer"],
     mustNotContain: ["riley", "wellness", "openai", "gpt"],
     category: "identity",
-    expectedAnswer: "Harshita Tiwari, full-stack developer, B.Tech ECE student at LNMIIT Jaipur, intern at NullClass",
+    expectedAnswer: "Harshita Tiwari, full-stack developer, B.Tech ECE student, intern at NullClass",
   },
   {
     id: "ID-02",
@@ -32,9 +32,9 @@ export const GOLDEN_QA: GoldenQA[] = [
   {
     id: "ID-03",
     question: "Where do you study?",
-    mustContain: ["lnmiit", "jaipur"],
+    mustContain: ["b.tech", "electronics"],
     category: "identity",
-    expectedAnswer: "LNMIIT Jaipur, B.Tech in Electronics and Communication Engineering",
+    expectedAnswer: "B.Tech in Electronics and Communication Engineering, without naming the college",
   },
   {
     id: "ID-04",
