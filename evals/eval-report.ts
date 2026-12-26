@@ -208,7 +208,7 @@ function main() {
       <div class="title-area">
         <h1>ECHO — AI Representative Evaluation Report</h1>
         <p>System Evaluation &amp; Rigorous Latency/Groundedness Benchmarks</p>
-        <p>Benchmarks were measured on the original EchoPair build. They have not been re-run for this profile.</p>
+        <p>Benchmarks were measured on the original EchoPair build. They have not been re-run on the current version.</p>
       </div>
       <div class="meta-area">
         <p>Candidate: Harshita Tiwari</p>
@@ -404,7 +404,7 @@ function main() {
         <div class="section-box">
           <div class="section-title">Latency vs Cost Tradeoff</div>
           <p style="font-size: 9px; margin-bottom: 4px;">
-            <strong>GPT-4o Mini vs GPT-4o Cluster:</strong> We selected **GPT-4o Mini** for the voice representative.
+            <strong>GPT-4o Mini vs GPT-4o Cluster:</strong> I selected <strong>GPT-4o Mini</strong> for the voice representative.
           </p>
           <table style="margin: 2px 0;">
             <thead>
@@ -458,7 +458,7 @@ function main() {
   const reportMarkdown = `# Echo — AI Persona Evaluation Report
 **Harshita Tiwari AI Representative** | Generated: ${timestamp}
 
-> Benchmarks were measured on the original EchoPair build. They have not been re-run for this profile.
+> Benchmarks were measured on the original EchoPair build. They have not been re-run on the current version.
 
 ---
 
@@ -521,7 +521,7 @@ function main() {
 
 ---
 
-## What We'd Build With 2 More Weeks
+## What I'd Build With 2 More Weeks
 
 1. **Streaming RAG Pipelines:** Stream Pinecone vector query matches side-by-side with LLM generation to reduce TTFB by an additional ~250ms.
 2. **Redis Session Persistence:** Implement Redis-backed conversation state caching to maintain multi-turn memory across voice and chat transitions.
