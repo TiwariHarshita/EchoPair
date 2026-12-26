@@ -4,6 +4,8 @@ An AI representative that answers recruiters' questions about Harshita Tiwari's 
  
 **Live demo: [echopair-gray.vercel.app](https://echopair-gray.vercel.app)**
  
+![EchoPair chat answering the question What is DoctorDebug](echopair-chat.png)
+
 Try asking:
  
 - "What is DoctorDebug?"
