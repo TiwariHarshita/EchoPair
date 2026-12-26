@@ -20,7 +20,7 @@ export const GOLDEN_QA: GoldenQA[] = [
     mustContain: ["harshita", "developer"],
     mustNotContain: ["riley", "wellness", "openai", "gpt"],
     category: "identity",
-    expectedAnswer: "Harshita Tiwari, full-stack developer, B.Tech ECE student, intern at NullClass",
+    expectedAnswer: "Harshita Tiwari, full-stack developer, B.Tech ECE student, former intern at NullClass",
   },
   {
     id: "ID-02",
@@ -41,7 +41,7 @@ export const GOLDEN_QA: GoldenQA[] = [
     question: "Where are you currently working?",
     mustContain: ["nullclass"],
     category: "identity",
-    expectedAnswer: "NullClass, a startup, remote Full Stack Developer internship",
+    expectedAnswer: "Most recently a remote Full Stack Developer intern at NullClass, until October 2026",
   },
 
   // ── Projects (6) ──────────────────────────────────────────────────────────
@@ -78,7 +78,7 @@ export const GOLDEN_QA: GoldenQA[] = [
     question: "What results did you get at NullClass?",
     mustContain: ["20%", "15%"],
     category: "projects",
-    expectedAnswer: "Reduced website latency by 20% and increased site traffic by 15%",
+    expectedAnswer: "Reduced website latency by 20% and contributed to a 15% rise in site traffic",
   },
   {
     id: "PROJ-06",

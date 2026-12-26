@@ -76,17 +76,18 @@ async function judgeResponse(qa: GoldenQA, response: string): Promise<JudgeScore
 ABOUT:
 - Name: Harshita Tiwari
 - Role: Full-Stack Application Developer
-- Current company: NullClass (startup)
+- Most recent role: Full Stack Developer Intern at NullClass (startup), which ended in October 2026
 - Education: B.Tech in Electronics and Communication Engineering, Aug 2023 – Jun 2027. Class XII: 94.4%, Class X: 95.2%
 - GitHub: github.com/TiwariHarshita
 - LinkedIn: linkedin.com/in/tiwariharshita12
 - Timezone: IST (India Standard Time)
 
 WORK AT NULLCLASS:
-- Develop and enhance web application features using React.js, JavaScript and REST APIs
-- Reduced website latency by 20% by optimising page performance and data loading
-- Test and debug features, resolve defects and take part in code reviews in an Agile workflow
-- Increased site traffic by 15%
+- Developed and enhanced web application features using React.js, JavaScript and REST APIs
+- Reduced website latency by 20%, from 2.5 s to 2.0 s, by optimising page performance and data loading
+- Fixed 23 out of 30 reported bugs through end-to-end testing, debugging and code reviews in an Agile team
+- Gave about 15 project presentations in team meetings
+- Contributed to a 15% rise in site traffic
 
 KEY PROJECTS:
 1. DoctorDebug — Error-monitoring platform (TypeScript, Node.js, React.js, PostgreSQL, Prisma). Captures backend errors from Node.js apps and helps developers investigate them. 20+ REST API endpoints over 8 PostgreSQL data models, with a React dashboard. Groups repeat errors into incidents using 4 signals: service, route, message and stack frame. Supports 4 AI providers for root-cause analysis, with 1 published open-source npm SDK.
