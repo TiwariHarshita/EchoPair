@@ -101,7 +101,7 @@ TECHNICAL SKILLS:
 - Core CS: DSA, OOP, DBMS, OS, CN, system design
 
 ACHIEVEMENTS:
-- Solved 500+ DSA problems on LeetCode, with a maximum contest rating of 1545
+- Solved 400+ DSA problems on LeetCode, with a maximum contest rating of 1545
 - Semi-finalist, Meesho ScriptedBy{Her} 2.0 Hackathon (2026)
 - Organised GDG on Campus LNMIIT's Hack For Good hackathon, with 3,000+ participants
 - Ranked in the top 3% in JEE Main among 11+ lakh candidates`;
